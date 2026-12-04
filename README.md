@@ -11,6 +11,7 @@
 
 - [앱 코드](promise_time/)
 - [PRD(제품 요구사항 문서)](promise_time/docs/PRD.md)
+- [기말 발표 자료(대본·장표)](promise_time/docs/final/README.md)
 
 ## 과제
 

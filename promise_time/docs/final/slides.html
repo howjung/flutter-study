@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>약속 시각 기록 · 기말 발표</title>
+<!--
+  발표 방법: 이 파일을 Chrome으로 열고 F(또는 ⌘+Ctrl+F)로 전체 화면.
+  → / Space 다음 장, ← 이전 장. 5장에서 영상을 클릭하면 재생.
+  시연 영상은 같은 폴더에 demo.mp4 이름으로 넣으세요.
+-->
+<style>
+  :root{
+    --bg:#f3f3fa; --ink:#1c1d26; --sub:#5d6070; --line:#d9dbe8;
+    --accent:#4c5694; --late:#b3261e; --lateBg:#fbdcd8; --ok:#2e6b3f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#111}
+  body{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);overflow:hidden}
+  /* 1920×1080 고정 장표를 창 크기에 맞춰 축소·확대 */
+  .slide{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);
+         transform-origin:center;display:none;overflow:hidden}
+  .slide.on{display:block}
+  .no{position:absolute;right:64px;bottom:36px;font-size:24px;color:var(--sub)}
+  .tag{font-size:26px;letter-spacing:4px;color:var(--accent);font-weight:700}
+  h1{font-size:68px;line-height:1.25;letter-spacing:-1.5px;font-weight:700}
+  h1 em,h2 em{font-style:normal;color:var(--accent)}
+  h2{font-size:56px;letter-spacing:-1px;font-weight:700}
+  .shot{border-radius:28px;box-shadow:0 12px 40px rgba(30,35,80,.18);background:#fff;display:block}
+  .point{position:absolute;border:7px solid #e8590c;border-radius:26px;pointer-events:none}
+  .pointlabel{position:absolute;background:#e8590c;color:#fff;font-size:30px;font-weight:700;
+              padding:6px 18px;border-radius:12px;white-space:nowrap}
+
+  /* 1장 */
+  #s1 .who{position:absolute;left:110px;top:80px;font-size:30px;color:var(--sub)}
+  #s1 h1{position:absolute;left:110px;top:140px;width:1050px}
+  #s1 .rows{position:absolute;left:110px;top:430px;width:1030px}
+  #s1 .r{display:flex;gap:36px;padding:26px 0;border-top:2px solid var(--line)}
+  #s1 .r b{flex:none;width:250px;font-size:32px;color:var(--accent)}
+  #s1 .r span{font-size:38px;line-height:1.35;font-weight:500}
+  #s1 .r small{display:block;font-size:28px;color:var(--sub);font-weight:400;margin-top:6px}
+  #s1 .shot{position:absolute;right:110px;top:120px;width:600px}
+
+  /* 2장 */
+  #s2 .shot{position:absolute;left:110px;top:70px;width:760px}
+  #s2 .side{position:absolute;left:980px;top:150px;width:840px}
+  #s2 .step{display:flex;align-items:center;gap:30px;margin:0 0 46px}
+  #s2 .step i{font-style:normal;flex:none;width:80px;height:80px;border-radius:50%;background:var(--accent);
+              color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  #s2 .step span{font-size:46px;font-weight:500;line-height:1.3}
+  #s2 .step span em{font-style:normal;color:var(--late);font-weight:700}
+  #s2 .value{margin-top:70px;padding-top:40px;border-top:3px solid var(--line);font-size:44px;font-weight:700;line-height:1.4}
+  #s2 .value em{font-style:normal;color:var(--accent)}
+
+  /* 3장 */
+  #s3 h2{position:absolute;left:110px;top:70px}
+  #s3 .grid{position:absolute;left:110px;top:200px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  #s3 .card{background:#fff;border-radius:24px;padding:34px 40px;border:2px solid var(--line);min-height:250px;position:relative}
+  #s3 .card b{display:block;font-size:28px;letter-spacing:3px;color:var(--accent);margin-bottom:14px}
+  #s3 .card p{font-size:36px;line-height:1.4;font-weight:500}
+  #s3 .card p small{display:block;font-size:28px;color:var(--sub);font-weight:400;margin-top:8px}
+  #s3 .card.req{padding-right:250px}
+  #s3 .card.req img{position:absolute;right:34px;top:30px;width:190px;border-radius:14px;border:2px solid var(--line)}
+  #s3 .flow{position:absolute;left:110px;top:870px;width:1700px;display:flex;align-items:center;gap:18px}
+  #s3 .flow span{background:var(--accent);color:#fff;font-size:34px;font-weight:700;padding:16px 30px;border-radius:999px}
+  #s3 .flow span.hit{background:#e8590c}
+  #s3 .flow i{font-style:normal;font-size:40px;color:var(--sub)}
+
+  /* 4장 */
+  #s4 h2{position:absolute;left:110px;top:70px}
+  #s4 .ba{position:absolute;left:110px;top:190px;width:820px}
+  #s4 .ba .lab{font-size:32px;font-weight:700;margin:0 0 12px}
+  #s4 .ba .lab.bad{color:var(--late)} #s4 .ba .lab.good{color:var(--ok)}
+  #s4 .ba img{width:820px;border-radius:20px;border:2px solid var(--line);display:block;margin-bottom:60px}
+  #s4 .ba .lab{margin-top:0}
+  #s4 .goal{position:absolute;left:1020px;top:190px;width:800px}
+  #s4 .goal .g{font-size:34px;font-weight:700;line-height:1.4;margin-bottom:24px}
+  #s4 table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+  #s4 td{font-size:31px;padding:20px 22px;border-bottom:2px solid var(--line)}
+  #s4 td:first-child{color:var(--sub);white-space:nowrap}
+  #s4 td:last-child{font-weight:700}
+  #s4 td .ck{color:var(--ok);margin-right:10px}
+  #s4 .tests{margin-top:24px;font-size:34px;font-weight:700;color:var(--ok)}
+
+  /* 5장 */
+  #s5 h2{position:absolute;left:110px;top:70px}
+  #s5 video,#s5 .ph{position:absolute;left:50%;top:190px;transform:translateX(-50%);height:800px;max-width:1700px;
+           border-radius:24px;background:#000}
+  #s5 .ph small{display:block;font-size:30px;color:#999}
+  #s5 .ph{width:1420px;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:40px;text-align:center;line-height:1.6;background:#2a2c38}
+  #s5 .link{position:absolute;left:110px;bottom:40px;font-size:28px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<!-- 1장: 주제·사용자·문제·사실·가정 -->
+<section class="slide" id="s1">
+  <div class="who">2023134035 하우정 · 약속 시각 기록</div>
+  <h1>정한 시각과 실제 시각,<br><em>몇 분</em> 어긋났는지 남기는 앱</h1>
+  <div class="rows">
+    <div class="r"><b>사용자</b><span>수업과 알바를 함께 하는 대학생<small>취침 · 출근 시각을 정해 두는 사람</small></span></div>
+    <div class="r"><b>문제</b><span>알람은 울리기만, 몇 분 늦었는지는 안 남음<small>→ 나아지는지 알 수 없음</small></span></div>
+    <div class="r"><b>확인한 사실</b><span>알람을 맞춰도 정한 취침 시각을 넘긴 날이 많음<small>본인 경험</small></span></div>
+    <div class="r"><b>아직 모르는 것</b><span>다른 학생도 몇 분인지 모를까?<small>친구 2명에게 "지난주 잠든 시각, 어떻게 아나요?"</small></span></div>
+  </div>
+  <img class="shot" src="png/first.png" alt="앱 첫 화면">
+  <div class="no">1 / 5</div>
+</section>
+
+<!-- 2장: 핵심 가치 -->
+<section class="slide" id="s2">
+  <img class="shot" src="png/core.png" alt="77분 늦었어요 결과 화면">
+  <!-- 결과 카드 강조 (core.png 880×1030을 760폭으로 축소: ×0.8636) -->
+  <div class="point" style="left:112px;top:566px;width:756px;height:158px"></div>
+  <div class="pointlabel" style="left:660px;top:742px">핵심 기능</div>
+  <div class="side">
+    <div class="step"><i>1</i><span>정한 시각 · 실제 시각 선택</span></div>
+    <div class="step"><i>2</i><span>[기록] → <em>77분 늦었어요</em></span></div>
+    <div class="step"><i>3</i><span>목록에 한 건씩 쌓임</span></div>
+    <div class="value">직접 계산하지 않고,<br>느낌 대신 <em>숫자</em>로 확인</div>
+  </div>
+  <div class="no">2 / 5</div>
+</section>
+
+<!-- 3장: 프롬프트·컨텍스트 엔지니어링 -->
+<section class="slide" id="s3">
+  <h2>AI와 함께 만든 방법</h2>
+  <div class="grid">
+    <div class="card req"><b>요청</b>
+      <p>영어 다이얼 → <em style="font-style:normal;color:var(--accent)">24시간제 휠 선택기</em><small>조건: 버튼은 한글 "취소" · "확인"</small></p>
+      <img src="png/dial.png" alt="처음의 영어 다이얼 선택기">
+    </div>
+    <div class="card"><b>결과 검토</b>
+      <p>첫 결과: 낮은 창에서 39픽셀 넘침<small>자동 테스트 오류 → 시트 높이 수정</small></p>
+    </div>
+    <div class="card"><b>제공 자료</b>
+      <p>PRD 완료 기준 표<small>01:23 → 02:40 = "77분 늦었어요" → 테스트 기대값</small></p>
+    </div>
+    <div class="card"><b>스킬 · check-my-feature</b>
+      <p>"실행 출력 없이 통과라 적지 않는다"<small>빈칸 기록 검사 → 테스트 출력 + 캡처 4장</small></p>
+    </div>
+  </div>
+  <div class="flow">
+    <span>PRD</span><i>→</i><span>구현</span><i>→</i><span>자동 테스트</span><i>→</i><span class="hit">화면 캡처</span><i>→</i><span>PRD 기록</span>
+  </div>
+  <div class="no">3 / 5</div>
+</section>
+
+<!-- 4장: 개발 과정 · 목표 달성 -->
+<section class="slide" id="s4">
+  <h2>개발 과정 · 목표 달성</h2>
+  <div class="ba">
+    <div class="lab bad">처음: "요"가 아래 줄로 떨어짐</div>
+    <img src="png/before.png" alt="수정 전 목록, 한 줄이 두 줄로 꺾임">
+    <div class="lab good">수정 후: 글자 한 단계 작게 → 한 줄</div>
+    <img src="png/after.png" alt="수정 후 목록, 모두 한 줄">
+  </div>
+  <div class="goal">
+    <div class="g">목표: 두 시각을 기록하면 차이를<br>분 단위로 정확히 보여 주고 쌓기</div>
+    <table>
+      <tr><td>빈칸</td><td><span class="ck">✓</span>안내만, 0건 유지</td></tr>
+      <tr><td>01:23 → 02:40</td><td><span class="ck">✓</span>77분 늦었어요</td></tr>
+      <tr><td>01:23 → 23:40</td><td><span class="ck">✓</span>103분 일찍 했어요</td></tr>
+      <tr><td>17:00 → 17:00</td><td><span class="ck">✓</span>목표 시각에 맞췄어요</td></tr>
+      <tr><td>17:00 → 17:03</td><td><span class="ck">✓</span>3분 늦었어요</td></tr>
+    </table>
+    <div class="tests">자동 테스트 42개 모두 통과</div>
+  </div>
+  <div class="no">4 / 5</div>
+</section>
+
+<!-- 5장: 시연 영상 -->
+<section class="slide" id="s5">
+  <h2>시연 · 핵심 기능</h2>
+  <video id="demo" src="demo.mp4" controls preload="metadata"></video>
+  <div class="ph" id="ph">시연 영상 자리<br><small>같은 폴더에 demo.mp4를 넣으면 여기서 바로 재생됩니다</small></div>
+  <div class="link">영상 링크: (업로드 후 주소 붙여 넣기)</div>
+  <div class="no">5 / 5</div>
+</section>
+
+<script>
+  // 장표 전환과 창 크기 맞춤
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function fit(){
+    const k=Math.min(innerWidth/1920,innerHeight/1080);
+    slides.forEach(s=>s.style.transform=`translate(-50%,-50%) scale(${k})`);
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  addEventListener('keydown',e=>{
+    if(e.target.tagName==='VIDEO'&&e.key===' ')return;           // 영상 재생 중 Space는 영상에 양보
+    if(['ArrowRight','PageDown',' '].includes(e.key))show(cur+1);
+    if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1);
+    if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
+  });
+  addEventListener('resize',fit);
+  // demo.mp4가 없으면 안내 상자를, 있으면 영상을 보여 줌
+  const v=document.getElementById('demo'),ph=document.getElementById('ph');
+  v.style.display='none';
+  v.addEventListener('loadedmetadata',()=>{v.style.display='block';ph.style.display='none'});
+  fit();show(cur);
+</script>
+</body>
+</html>
