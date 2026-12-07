@@ -167,6 +167,18 @@ void main() {
     expect(find.text('폰 보는 중'), findsNothing);
   });
 
+  // 발표 대본의 예시 (docs/presentation/final-script.md 목표 달성)
+  testWidgets('발표 예시: 잘 시각 01:30, 00:45에 30분 보고 01:45에 기록하면 15분 늦게', (tester) async {
+    await startApp(tester, time: at(0, 45));
+    await setBedtime(tester, 1, 30);
+    await tap(tester, '30분');
+    await moveTo(tester, at(1, 45));
+
+    await tap(tester, '이제 잘게요');
+    expect(find.text('01:45'), findsOneWidget);
+    expect(find.text('15분 늦게 잤어요'), findsOneWidget);
+  });
+
   testWidgets('AC10 01:38에 이제 잘게요: 01:38과 15분 늦었어요, 취소면 기록 없음', (tester) async {
     await reachTimeUp(tester);
     await moveTo(tester, at(1, 38));

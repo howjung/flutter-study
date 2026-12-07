@@ -593,7 +593,7 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('최근 $recentCount건 · 선 위는 늦음, 아래는 일찍', style: text.bodySmall),
+              Text('최근 $recentCount건 · 숫자는 분 · 선 위는 늦음, 아래는 일찍', style: text.bodySmall),
               const SizedBox(height: 12),
               _GapBars(stats: stats),
             ],
@@ -607,7 +607,7 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   Expanded(
                     child: Text(
-                      '폰을 더 본 횟수',
+                      '시간이 끝난 뒤 더 본 횟수',
                       style: text.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
