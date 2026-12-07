@@ -1,11 +1,11 @@
 {
-    "name": "promise_time",
-    "short_name": "promise_time",
+    "name": "럴타임",
+    "short_name": "럴타임",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#121318",
+    "theme_color": "#121318",
+    "description": "잠들기 전 폰을 더 볼지, 잘 시간에 주는 영향을 보고 정하는 앱",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

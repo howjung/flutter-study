@@ -160,4 +160,54 @@ void main() {
 
     expect(result, const TimeOfDay(hour: 17, minute: 3));
   });
+
+  testWidgets('잘 시각용: 23:00에서 시작, 5분 단위, 빠른 선택 00:00', (tester) async {
+    TimeOfDay? result;
+    Future<void> openBed() async {
+      await tester.tap(find.text('열기'));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Center(
+            child: ElevatedButton(
+              onPressed: () async {
+                result = await pickTimeWithWheel(
+                  context,
+                  null,
+                  '오늘 잘 시각',
+                  kind: TimeKind.bedtime,
+                );
+              },
+              child: const Text('열기'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await openBed();
+    expect(find.text('시'), findsOneWidget);
+    expect(find.text('분'), findsOneWidget);
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+    expect(result, const TimeOfDay(hour: 23, minute: 0));
+
+    // 분 휠 한 칸 = 5분
+    await openBed();
+    await tester.drag(find.byType(CupertinoPicker).at(1), const Offset(0, -32));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+    expect(result, const TimeOfDay(hour: 23, minute: 5));
+
+    await openBed();
+    await tester.tap(find.text('00:00'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('확인'));
+    await tester.pumpAndSettle();
+    expect(result, const TimeOfDay(hour: 0, minute: 0));
+  });
 }

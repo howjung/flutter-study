@@ -17,22 +17,22 @@ void main() {
     test('AC2 01:23 -> 02:40: 77분 늦었어요, 목록 줄', () {
       final r = bed('01:23', '02:40');
       expect(r.gapMin, 77);
-      expect(r.message, '77분 늦었어요');
-      expect(r.summary, '목표 01:23 · 실제 02:40 · 77분 늦었어요');
+      expect(r.message, '1시간 17분 늦게 잤어요');
+      expect(r.summary, '목표 01:23 · 실제 02:40 · 1시간 17분 늦게 잤어요');
     });
 
-    test('AC3 자정 경계 01:23 -> 23:40: 103분 일찍 했어요', () {
+    test('AC3 자정 경계 01:23 -> 23:40: 103분 일찍 잤어요', () {
       final r = bed('01:23', '23:40');
       expect(r.gapMin, -103);
-      expect(r.summary, '목표 01:23 · 실제 23:40 · 103분 일찍 했어요');
+      expect(r.summary, '목표 01:23 · 실제 23:40 · 1시간 43분 일찍 잤어요');
     });
 
-    test('AC4 01:23 -> 01:26: 3분 늦었어요', () {
-      expect(bed('01:23', '01:26').message, '3분 늦었어요');
+    test('AC4 01:23 -> 01:26: 3분 늦게 잤어요', () {
+      expect(bed('01:23', '01:26').message, '3분 늦게 잤어요');
     });
 
     test('AC6 01:23 -> 01:23: 목표 시각에 맞췄어요', () {
-      expect(bed('01:23', '01:23').message, '목표 시각에 맞췄어요');
+      expect(bed('01:23', '01:23').message, '딱 맞춰 잤어요');
     });
   });
 
@@ -101,8 +101,10 @@ void main() {
     test('바깥에서 items로 목록을 직접 바꿀 수 없다', () {
       final book = RecordBook();
       book.add(bed('01:23', '02:40'));
-      expect(() => book.items.add(bed('01:23', '01:23')),
-          throwsUnsupportedError);
+      expect(
+        () => book.items.add(bed('01:23', '01:23')),
+        throwsUnsupportedError,
+      );
       expect(() => book.items.removeLast(), throwsUnsupportedError);
       expect(book.count, 1);
     });

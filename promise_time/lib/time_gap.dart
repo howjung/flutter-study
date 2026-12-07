@@ -1,4 +1,4 @@
-// 약속 시각 기록: 시각 차이 계산 (순수 Dart, Flutter에 의존하지 않음)
+// 럴타임: 시각 차이 계산 (순수 Dart, Flutter에 의존하지 않음)
 // 기준 문서: week10/PRD.md (v8)
 
 /// 시각(시, 분)을 하루 기준 분(0~1439)으로 바꾼다.
@@ -20,9 +20,16 @@ int timeGapMinutes(int targetMin, int actualMin) {
 
 /// 차이(분)를 사용자에게 보여 줄 문구로 바꾼다. (종류와 무관하게 동일)
 String gapMessage(int gap) {
-  if (gap > 0) return '$gap분 늦었어요';
-  if (gap < 0) return '${-gap}분 일찍 했어요';
-  return '목표 시각에 맞췄어요';
+  if (gap > 0) return '${formatDuration(gap)} 늦게 잤어요';
+  if (gap < 0) return '${formatDuration(-gap)} 일찍 잤어요';
+  return '딱 맞춰 잤어요';
+}
+
+/// 분을 "N분" / "H시간" / "H시간 M분"으로 바꾼다. 0 이상만 받는다.
+String formatDuration(int minutes) {
+  final h = minutes ~/ 60, m = minutes % 60;
+  if (h == 0) return '$m분';
+  return m == 0 ? '$h시간' : '$h시간 $m분';
 }
 
 /// 시각을 항상 24시간제 "HH:mm"으로 만든다. (시스템 지역 설정의 AM/PM 표기 방지)

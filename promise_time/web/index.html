@@ -18,21 +18,50 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="잠들기 전 폰을 더 볼지, 잘 시간에 주는 영향을 보고 정하는 앱">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="promise_time">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="럴타임">
+  <meta name="theme-color" content="#121318">
+  <link rel="apple-touch-icon" href="icons/Icon-512.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>promise_time</title>
+  <title>럴타임</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* 시작 화면: Flutter가 첫 화면을 그릴 때까지 아이콘과 이름을 보여 준다 */
+    #splash {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+      background: #121318; color: #E6E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      transition: opacity 300ms ease;
+    }
+    #splash .name { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    #splash .tagline { font-size: 14px; color: #A4A9B8; margin-top: -12px; }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { #splash { transition: none; } }
+  </style>
 </head>
-<body>
+<body style="background-color: #121318; margin: 0;">
+  <div id="splash" aria-label="럴타임 시작 화면">
+    <svg width="112" height="112" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="splbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#30357A"/><stop offset="1" stop-color="#171933"/></linearGradient></defs><rect width="1024" height="1024" rx="224" fill="url(#splbg)"/><circle cx="512" cy="512" r="372" fill="none" stroke="#C9CCFF" stroke-opacity=".16" stroke-width="44"/><path d="M512 140 A372 372 0 1 1 140.0 512.0" fill="none" stroke="#8C93FF" stroke-width="44"/><g transform="translate(162.5 163.8) scale(0.68)"><path d="M512 280C383.87 280 280 383.87 280 512C280 640.13 383.87 744 512 744C618.42 744 708.11 672.37 735.51 574.82C702.66 604.14 659.35 622 612 622C509.27 622 426 538.73 426 436C426 373.49 456.83 318.18 504.18 284.49C506.78 282.97 509.38 281.47 512 280Z" fill="#C9CCFF"/><rect x="600" y="315" width="36" height="170" rx="18" fill="#C9CCFF" fill-opacity="1"/><rect x="664" y="345" width="36" height="110" rx="18" fill="#C9CCFF" fill-opacity="0.75"/><rect x="728" y="370" width="36" height="60" rx="18" fill="#C9CCFF" fill-opacity="0.55"/></g></svg>
+    <div class="name">럴타임</div>
+    <div class="tagline">오늘 밤, 몇 시에 잘까요?</div>
+  </div>
+  <script>
+    // Flutter가 첫 화면을 그리면 시작 화면을 흐리게 지운다
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('splash');
+      if (!el) return;
+      el.classList.add('hide');
+      setTimeout(function () { el.remove(); }, 350);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

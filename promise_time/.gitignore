@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# 브라우저 확인용 캡처
+.playwright-mcp/

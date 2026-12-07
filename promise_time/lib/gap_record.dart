@@ -1,4 +1,4 @@
-// 약속 시각 기록: 기록 한 건(GapRecord)과 기록 목록(RecordBook)
+// 럴타임: 기록 한 건(GapRecord)과 기록 목록(RecordBook)
 // 순수 Dart (Flutter에 의존하지 않음). 기준 문서: docs/PRD.md
 // v19부터 약속은 취침 하나라서 종류(취침/출근)를 두지 않는다.
 
@@ -12,8 +12,8 @@ class GapRecord {
     required this.targetMin,
     required this.actualMin,
     this.recordedAt,
-  })  : assert(targetMin >= 0 && targetMin < 1440),
-        assert(actualMin >= 0 && actualMin < 1440);
+  }) : assert(targetMin >= 0 && targetMin < 1440),
+       assert(actualMin >= 0 && actualMin < 1440);
 
   /// 고른 한 건만 지우기 위한 번호. RecordBook이 붙인다.
   final int id;
@@ -50,18 +50,18 @@ class GapRecord {
   String get summary => '목표 $targetText · 실제 $actualText · $message';
 
   GapRecord withId(int newId) => GapRecord(
-        id: newId,
-        targetMin: targetMin,
-        actualMin: actualMin,
-        recordedAt: recordedAt,
-      );
+    id: newId,
+    targetMin: targetMin,
+    actualMin: actualMin,
+    recordedAt: recordedAt,
+  );
 
   Map<String, Object?> toJson() => {
-        'id': id,
-        'target': targetMin,
-        'actual': actualMin,
-        'at': recordedAt?.toIso8601String(),
-      };
+    'id': id,
+    'target': targetMin,
+    'actual': actualMin,
+    'at': recordedAt?.toIso8601String(),
+  };
 
   factory GapRecord.fromJson(Map<String, dynamic> json) {
     final at = json['at'] as String?;

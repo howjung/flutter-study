@@ -45,10 +45,10 @@ void main() {
   });
 
   group('gapMessage', () {
-    test('늦음', () => expect(gapMessage(77), '77분 늦었어요'));
-    test('일찍', () => expect(gapMessage(-103), '103분 일찍 했어요'));
-    test('0분', () => expect(gapMessage(0), '목표 시각에 맞췄어요'));
-    test('720분', () => expect(gapMessage(720), '720분 늦었어요'));
+    test('늦음', () => expect(gapMessage(77), '1시간 17분 늦게 잤어요'));
+    test('일찍', () => expect(gapMessage(-103), '1시간 43분 일찍 잤어요'));
+    test('0분', () => expect(gapMessage(0), '딱 맞춰 잤어요'));
+    test('720분', () => expect(gapMessage(720), '12시간 늦게 잤어요'));
   });
 
   group('formatHm', () {
@@ -57,5 +57,12 @@ void main() {
       expect(formatHm(23, 40), '23:40');
       expect(formatHm(0, 0), '00:00');
     });
+  });
+
+  test('formatDuration: 분 / 시간 / 시간 분', () {
+    expect(formatDuration(0), '0분');
+    expect(formatDuration(59), '59분');
+    expect(formatDuration(60), '1시간');
+    expect(formatDuration(86), '1시간 26분');
   });
 }
