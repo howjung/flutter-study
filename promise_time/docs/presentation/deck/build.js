@@ -7,7 +7,7 @@ const HERE = __dirname;
 const ASSET = (f) => path.join(HERE, "..", "assets", f);
 const DECK = (f) => path.join(HERE, f);
 const OUT = path.join(HERE, "..", "lulltime-final.pptx");
-const FONT = "Apple SD Gothic Neo";
+const FONT = "Malgun Gothic"; // 맑은 고딕: 교수용 Windows PC 기준
 
 // 앱과 같은 색: 어두운 바탕, 인디고 강조, 연보라 보조, 늦음은 빨강
 const THEME = {
@@ -94,7 +94,7 @@ pres.addSection({ title: "핵심 가치" });
     const y = 1.3 + i * 0.9;
     card(s, `${m} 예시`, 0.5, y, 3.7, 0.75);
     text(s, `${m} 시간`, m, { x: 0.75, y, w: 1.0, h: 0.75, fontSize: 22, bold: true, color, valign: "middle" });
-    text(s, `${m} 영향`, d, { x: 1.75, y, w: 2.35, h: 0.75, fontSize: 14, valign: "middle" });
+    text(s, `${m} 영향`, d, { x: 1.7, y, w: 2.45, h: 0.75, fontSize: 14, valign: "middle" });
   });
   text(s, "달라지는 점", "막연히 더 보는 대신\n줄어들 잠을 보고 고른다", { x: 0.5, y: 4.0, w: 3.7, h: 0.8, fontSize: 18, bold: true });
   text(s, "영상 안내", "오른쪽: 시연 영상 30초 (1.5배속, 타이머 5배속)", { x: 0.5, y: 4.98, w: 3.7, h: 0.3, fontSize: 11, color: C.accent4 });
@@ -114,19 +114,19 @@ pres.addSection({ title: "AI 활용" });
   s.addImage({ path: DECK("icon-first.png"), x: 0.5, y: 1.55, w: 1.6, h: 1.6, objectName: "AI 첫 아이콘", altText: "AI가 처음 만든 아이콘: 흰 바탕에 달과 막대, 작게 보면 와이파이 신호처럼 보임" });
   text(s, "화살표", "→", { x: 2.15, y: 2.05, w: 0.55, h: 0.6, fontSize: 28, bold: true, color: C.accent1, align: "center", valign: "middle" });
   s.addImage({ path: path.join(HERE, "..", "..", "..", "web", "icons", "Icon-512.png"), x: 2.75, y: 1.55, w: 1.6, h: 1.6, objectName: "최종 아이콘", altText: "최종 아이콘: 타이머 고리 안의 초승달과 잦아드는 막대" });
-  text(s, "첫 아이콘 설명", "AI 첫 시안\n작게 보니 와이파이 같음", { x: 0.5, y: 3.3, w: 1.6, h: 0.6, fontSize: 12, color: C.accent4, align: "center" });
-  text(s, "최종 아이콘 설명", "최종\n타이머 고리 + 달", { x: 2.75, y: 3.3, w: 1.6, h: 0.6, fontSize: 12, color: C.accent2, align: "center" });
+  text(s, "첫 아이콘 설명", "AI 첫 시안\n작게 보니 와이파이 같음", { x: 0.3, y: 3.3, w: 2.0, h: 0.6, fontSize: 12, color: C.accent4, align: "center" });
+  text(s, "최종 아이콘 설명", "최종\n타이머 고리 + 달", { x: 2.55, y: 3.3, w: 2.0, h: 0.6, fontSize: 12, color: C.accent2, align: "center" });
   const rows = [
     ["요청", "어두운 화면으로, 글자 대비 4.5:1 이상"],
-    ["자료", "PRD의 완료 기준 → 그대로 자동 테스트로"],
-    ["규칙", "AGENTS.md: PRD가 이해될 때까지 먼저 질문"],
-    ["순서", "문서 수정 → 구현 → 테스트 → 화면 확인"],
+    ["자료", "PRD의 완료 기준 → 자동 테스트"],
+    ["규칙", "AGENTS.md: 이해될 때까지 먼저 질문"],
+    ["순서", "문서 → 구현 → 테스트 → 화면 확인"],
   ];
   rows.forEach(([label, body], i) => {
     const y = 1.2 + i * 0.97;
     card(s, `${label} 카드`, 4.75, y, 4.75, 0.82);
     text(s, `${label} 제목`, label, { x: 4.95, y, w: 0.8, h: 0.82, fontSize: 14, bold: true, color: C.accent1, valign: "middle" });
-    text(s, `${label} 내용`, body, { x: 5.75, y, w: 3.6, h: 0.82, fontSize: 14, valign: "middle" });
+    text(s, `${label} 내용`, body, { x: 5.65, y, w: 3.75, h: 0.82, fontSize: 14, valign: "middle" });
   });
   s.addNotes("자기 전엔 밝은 화면이 눈부셔서, 제가 어두운 화면으로 정하고\nAI에게 글자 대비 4.5 대 1 이상을 조건으로 줬습니다.\nAI의 첫 아이콘은 작게 보면 와이파이 같아서, 제가 타이머 고리와 달을 넣게 했습니다.\n(가리키기) 아이콘\nAI에게 요구사항 문서를 주고, 그 완료 기준대로 자동 테스트를 만들게 했습니다.\nAGENTS.md에 PRD가 이해될 때까지 먼저 질문하라고 적었고,\n그 질문에 답하며 범위를 취침 하나로 좁혔습니다.\n문서 수정, 구현, 테스트, 화면 확인 순서로 일했고, 화면 확인에서 다음 문제를 찾았습니다.");
 }
