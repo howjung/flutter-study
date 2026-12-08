@@ -1,6 +1,6 @@
 # 13주차 · 교재 읽기와 적용 과제
 
-- 앱: 약속 시각 기록 (현재 이름 럴타임, 폴더 `lulltime`)
+- 앱: 약속 시각 기록 (`promise_time`, 현재 이름 럴타임·폴더 `lulltime`)
 - 검사 사례: **AC5 — 시각을 비운 채 "기록"을 누르면 기록되지 않는다**
 - 판정: **통과**
 
@@ -29,7 +29,7 @@
 
 ## 2. 내 앱의 사례
 
-### 관련 PRD 문장 (`lulltime/docs/PRD.md`, v16)
+### 관련 PRD 문장 ([`promise_time/docs/PRD.md`](https://github.com/howjung/flutter-study/blob/0c94849968ca0efb22f1dfabc16d993bccfb195a/promise_time/docs/PRD.md), v16)
 
 - 5절 규칙: "목표 또는 실제 시각이 하나라도 비어 있으면 결과를 만들지 않고 목록에 추가하지 않음"
 - R4: 비어 있으면 "목표 시각과 실제 시각을 모두 입력해 주세요" 표시, 목록 수 유지
@@ -46,7 +46,7 @@
 
 ### 테스트 코드에서 본 AAA
 
-`lulltime/test/home_page_test.dart`의 테스트 하나입니다. AAA 주석은 보고서에서 표시한 것이며 원본 파일에는 없습니다.
+[`promise_time/test/home_page_test.dart`](https://github.com/howjung/flutter-study/blob/0c94849968ca0efb22f1dfabc16d993bccfb195a/promise_time/test/home_page_test.dart)의 테스트 하나입니다. AAA 주석은 보고서에서 표시한 것이며 원본 파일에는 없습니다.
 
 ```dart
 testWidgets('AC5 실제만 비운 경우도 0건 유지', (tester) async {
@@ -121,11 +121,11 @@ $ flutter test test/home_page_test.dart --plain-name "AC5" -r expanded
 
 ## 5. 스킬 경로
 
-[`lulltime/.agents/skills/check-my-feature/SKILL.md`](../../lulltime/.agents/skills/check-my-feature/SKILL.md)
+[`promise_time/.agents/skills/check-my-feature/SKILL.md`](https://github.com/howjung/flutter-study/blob/78cc4c3e988208d534e1ac182b78d74b69ff956a/promise_time/.agents/skills/check-my-feature/SKILL.md)
 
 PRD 확인 → 방법 선택 → 실행 → 비교 → 기록 순서이며, 사례의 값은 실행할 때마다 입력받습니다.
 
-다른 사례로 스킬을 다시 실행하는 단계는 **미실행**입니다. 재개 조건: `lulltime`에서 새 대화를 열고 `/check-my-feature`에 AC7의 시작 상태, 입력, 기대 결과를 전달합니다.
+다른 사례로 스킬을 다시 실행하는 단계는 **미실행**입니다. 재개 조건: `promise_time`(현재 `lulltime`)에서 새 대화를 열고 `/check-my-feature`에 AC7의 시작 상태, 입력, 기대 결과를 전달합니다.
 
 ## 6. 변경 커밋
 
