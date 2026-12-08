@@ -5,29 +5,15 @@
 - 학번: 2023134035
 - 이름: 하우정
 
-## 개인 프로젝트: 약속 시각 기록
+## 개인 프로젝트: 럴타임 (LullTime)
 
-정한 시각(취침·출근)과 실제 시각의 차이를 분 단위로 남기는 Flutter 앱입니다.
+자기 전에 폰을 보다 취침이 밀리는 대학생을 위한 Flutter 앱입니다.
+폰을 더 보기 전에 취침까지 남는 시간을 확인하고, 잠자리에 들 때 기록하면 약속한 취침 시각과 실제 시각의 차이가 쌓입니다.
 
-- [앱 코드](promise_time/)
+- [앱 코드](promise_time/) (폴더 이름은 이전 가칭인 '약속 시각 기록'의 `promise_time`)
 - [PRD(제품 요구사항 문서)](promise_time/docs/PRD.md)
-
-## 주차별 실습
-
-| 주차 | 폴더 |
-|---|---|
-| 2주차 | [week02_first_app](week02/week02_first_app/) |
-| 3주차 | [week03_goal_lab](week03/week03_goal_lab/), [week03_second_app](week03/week03_second_app/) |
-| 4주차 | [week04_layout_lab](week04/week04_layout_lab/), [week04_blockGame_app](week04/week04_blockGame_app/) |
-| 5주차 | [week05_app1](week05/week05_app1/), [week05_state_context](week05/week05_state_context/) |
-| 6주차 | [week06_app](week06/week06_app/), [week06_notice_board](week06/week06_notice_board/) |
-| 7주차 | [week07_app](week07/week07_app/) |
-| 9주차 | [주제·분석 문서](week09/) |
-| 10주차 | [week10_dasi_note](week10/week10_dasi_note/) |
-| 12주차 | [week12_app](week12/week12_app/) |
-| 13주차 | [week13_app](week13/week13_app/) |
-| 14주차 | [week14_app](week14/week14_app/) |
+- [기말 발표 자료](promise_time/docs/presentation/)
 
 ## 과제
 
-- [13주차 과제](과제/13주차/README.md)
+- [13주차 과제](과제/13주차/README.md): 테스트 범위와 AAA 순서 정리, AC5(시각을 비운 채 "기록"을 누르면 기록되지 않음) 검사 보고서
