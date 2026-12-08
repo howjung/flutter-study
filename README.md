@@ -10,9 +10,9 @@
 자기 전에 폰을 보다 취침이 밀리는 대학생을 위한 Flutter 앱입니다.
 폰을 더 보기 전에 취침까지 남는 시간을 확인하고, 잠자리에 들 때 기록하면 약속한 취침 시각과 실제 시각의 차이가 쌓입니다.
 
-- [앱 코드](promise_time/) (폴더 이름은 이전 가칭인 '약속 시각 기록'의 `promise_time`)
-- [PRD(제품 요구사항 문서)](promise_time/docs/PRD.md)
-- [기말 발표 자료](promise_time/docs/presentation/)
+- [앱 코드](lulltime/)
+- [PRD(제품 요구사항 문서)](lulltime/docs/PRD.md)
+- [기말 발표 자료](lulltime/docs/presentation/)
 
 ## 과제
 
